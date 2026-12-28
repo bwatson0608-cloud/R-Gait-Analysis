@@ -22,6 +22,10 @@ An accessible, R-based approach to extracting two-dimensional hip, knee and foot
 
 The archival script in `original/` preserves the historical algorithm. Personal machine paths have been redacted and an archival warning added; the source file supplied by the author remains unchanged outside this repository. Research participant footage, original coordinate exports and assessment materials are deliberately excluded. **Nothing in the synthetic demonstration is a dissertation research result.**
 
+## Read the code
+
+See the [annotated code walkthrough](docs/Code-Walkthrough.md) for a plain-English explanation of each tracking function, coordinates, geometry, validation metrics and outputs. The portable R scripts also include inline comments.
+
 ## Method
 
 1. Extract frames with FFmpeg at a chosen sampling rate.
