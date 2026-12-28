@@ -1,0 +1,7 @@
+condition,marker,frames,detected,mean_error_px,rmse_px,max_error_px
+slow,hip,50,50,0.0,0.0,0.0
+slow,knee,50,50,0.0,0.0,0.0
+slow,foot,50,50,0.0,0.0,0.0
+fast,hip,50,50,0.0,0.0,0.0
+fast,knee,50,50,0.0,0.0,0.0
+fast,foot,50,50,0.0,0.0,0.0

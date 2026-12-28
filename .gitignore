@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+frames_video*/
+private/
+research_data/
+raw_data/
+*.xlsb
