@@ -4,10 +4,10 @@ image_to_matrix <- function(file) {
   if (!requireNamespace("magick", quietly = TRUE))
     stop("Install the R package magick: install.packages('magick')")
   img <- magick::image_convert(magick::image_read(file), colorspace = "gray")
-  pixels <- magick::image_data(img, channels = "gray")
-  shape <- dim(pixels)
-  mat <- matrix(as.integer(pixels), nrow = shape[3], ncol = shape[2],
-                byrow = TRUE)
+  # Decode pixel axes explicitly (channel, x, y).
+  pixels <- magick::image_data(img, channels = "rgb")
+  rgb <- array(as.integer(pixels), dim = dim(pixels))
+  mat <- t(rgb[1, , , drop = TRUE])
   lo <- min(mat); hi <- max(mat)
   if (hi == lo) return(matrix(0, nrow(mat), ncol(mat)))
   (mat - lo) / (hi - lo)

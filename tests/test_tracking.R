@@ -23,6 +23,7 @@ if (requireNamespace("magick", quietly=TRUE)) {
   magick::image_write(magick::image_read(pgm), f, format = "png")
   unlink(pgm)
   mat <- image_to_matrix(f)
+  print(which(mat == max(mat), arr.ind = TRUE))
   stopifnot(identical(dim(mat), c(20L,30L)), mat[3,5] == 1, sum(mat) == 1)
   unlink(f)
 }
