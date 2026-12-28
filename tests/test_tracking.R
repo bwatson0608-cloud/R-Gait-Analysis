@@ -15,9 +15,13 @@ stopifnot(abs(add_kinematics(straight)$knee_included_angle_deg - 180) < 1e-8)
 # Integration unit: verify image orientation through magick using a real PNG.
 if (requireNamespace("magick", quietly=TRUE)) {
   f <- tempfile(fileext=".png")
-  im <- magick::image_blank(width=30,height=20,color="black")
-  im <- magick::image_composite(im, magick::image_blank(1,1,"white"), offset="+4+2")
-  magick::image_write(im, f)
+  # Explicit PGM raster is row-major, avoiding compositing gravity/offset ambiguity.
+  pgm <- tempfile(fileext=".pgm")
+  pixels <- matrix(0L, 20, 30)
+  pixels[3, 5] <- 255L
+  writeBin(c(charToRaw("P5\n30 20\n255\n"), as.raw(c(t(pixels)))), pgm)
+  magick::image_write(magick::image_read(pgm), f, format = "png")
+  unlink(pgm)
   mat <- image_to_matrix(f)
   stopifnot(identical(dim(mat), c(20L,30L)), mat[3,5] == 1, sum(mat) == 1)
   unlink(f)
