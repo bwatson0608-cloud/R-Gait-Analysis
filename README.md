@@ -33,12 +33,12 @@ The archival script in `original/` preserves the historical algorithm. Personal 
 
 ## Quick start
 
-Prerequisites: R, FFmpeg available on the PATH, and the R package `magick`. On Linux, ImageMagick development libraries may be required to install the R package. The lightweight Python demo generator is optional; synthetic videos and ground truth are included.
+Prerequisites: R, FFmpeg available on the PATH, and the R package `png` (the archived historical script uses `magick`). The lightweight Python demo generator is optional; synthetic videos and ground truth are included.
 
 From the repository root:
 
 ```r
-install.packages("magick")
+install.packages("png")
 ```
 
 ```bash
@@ -76,7 +76,7 @@ The synthetic video reference check recovered **300 of 300** marker coordinates 
 
 ![Reference marker trajectories](outputs/figures/synthetic_reference_trajectories.png)
 
-**R execution status:** R was not installed in the preparation environment. The R code has been reviewed but its execution has not yet been verified there. Run the included R tests and demonstration locally or through the GitHub Actions workflow before citing R-derived results. The displayed results are from the independent Python reference check only.
+**R execution status:** The initial CI runs identified an image-decoding issue. The portable version now uses the PNG reader; see GitHub Actions for the latest end-to-end validation status. The displayed results are from the independent Python reference check only.
 
 ## Limitations
 

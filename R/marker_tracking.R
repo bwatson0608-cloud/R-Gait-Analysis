@@ -1,13 +1,17 @@
 # Portable adaptation of Benjamin Watson's original marker-tracking algorithm.
 # Coordinates use a one-based image origin at the top left (x right, y down).
 image_to_matrix <- function(file) {
-  if (!requireNamespace("magick", quietly = TRUE))
-    stop("Install the R package magick: install.packages('magick')")
-  img <- magick::image_convert(magick::image_read(file), colorspace = "gray")
-  # Decode pixel axes explicitly (channel, x, y).
-  pixels <- magick::image_data(img, channels = "rgb")
-  rgb <- array(as.integer(pixels), dim = dim(pixels))
-  mat <- t(rgb[1, , , drop = TRUE])
+  if (!requireNamespace("png", quietly = TRUE))
+    stop("Install the R package png: install.packages('png')")
+  pixels <- png::readPNG(file)
+  # readPNG returns row (y), column (x), then channel for colour images.
+  if (length(dim(pixels)) == 2L) {
+    mat <- pixels
+  } else if (dim(pixels)[3] >= 3L) {
+    mat <- 0.2126 * pixels[, , 1] + 0.7152 * pixels[, , 2] + 0.0722 * pixels[, , 3]
+  } else {
+    mat <- pixels[, , 1]
+  }
   lo <- min(mat); hi <- max(mat)
   if (hi == lo) return(matrix(0, nrow(mat), ncol(mat)))
   (mat - lo) / (hi - lo)

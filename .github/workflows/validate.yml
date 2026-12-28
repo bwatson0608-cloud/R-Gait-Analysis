@@ -5,10 +5,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install prebuilt R, magick and FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y r-base-core r-cran-magick ffmpeg
-      - name: Check R dependencies
-        run: Rscript -e 'stopifnot(requireNamespace("magick", quietly=TRUE))'
+      - name: Install R, PNG and FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends r-base-core r-cran-png ffmpeg
+      - name: Check R dependency
+        run: Rscript -e 'stopifnot(requireNamespace("png", quietly=TRUE))'
       - name: Run unit tests
         run: Rscript tests/test_tracking.R
       - name: Run synthetic demonstration
