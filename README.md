@@ -76,14 +76,14 @@ The synthetic video reference check recovered **300 of 300** marker coordinates 
 
 ![Reference marker trajectories](outputs/figures/synthetic_reference_trajectories.png)
 
-**R execution status:** The initial CI runs identified an image-decoding issue. The portable version now uses the PNG reader; see GitHub Actions for the latest end-to-end validation status. The displayed results are from the independent Python reference check only.
+**R execution status:** The automated R unit tests and full video-processing demonstration [passed on GitHub Actions](https://github.com/bwatson0608-cloud/R-Gait-Analysis/actions/runs/52376602175). The R pipeline independently recovered 300 of 300 markers across 100 synthetic frames (100% detection; mean error, RMSE and maximum error of 0 px). These are controlled synthetic validation results, not evidence of clinical accuracy on real participant footage. The initial CI runs helped identify an image-decoding issue; the portable implementation now uses the R `png` package.
 
 ## Limitations
 
 - Fixed vertical regions assume a suitably positioned side-view camera and markers that remain in their respective regions.
 - Bright reflections, saturation, occlusion, dark frames and multiple candidate markers may produce incorrect or missing detections. A simple contrast check does not guarantee tracking validity.
 - Pixel distances are uncalibrated; the included knee angle is a 2D image-plane angle, not a clinical or 3D joint measurement.
-- The original analysis used 1 frame per second; the synthetic demonstration uses 10 FPS. Sampling at 1 FPS cannot resolve many within-stride gait dynamics.
+- The archived dissertation script was configured to sample at 1 frame per second; the synthetic demonstration uses 10 FPS. Sampling at 1 FPS cannot resolve many within-stride gait dynamics.
 - The synthetic model is stylised and not physiologically validated; even perfect tracking on this fixture does not establish accuracy on real subjects.
 
 ## Repository layout
