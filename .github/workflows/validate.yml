@@ -7,9 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2
       - name: System dependencies
-        run: sudo apt-get update && sudo apt-get install -y libmagick++-dev ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y libmagick++-dev libcurl4-openssl-dev libssl-dev ffmpeg
       - name: R dependencies
-        run: Rscript -e 'install.packages("magick", repos="https://cloud.r-project.org")'
+        run: Rscript -e 'install.packages("magick", repos="https://cloud.r-project.org"); stopifnot(requireNamespace("magick", quietly=TRUE))'
       - name: Run unit tests
         run: Rscript tests/test_tracking.R
       - name: Run synthetic demonstration
